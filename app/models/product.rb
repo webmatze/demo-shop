@@ -1,5 +1,6 @@
 class Product < ApplicationRecord
   belongs_to :category, optional: true
+  has_many :variants, -> { order(created_at: :desc) }, dependent: :destroy
 
   normalizes :name, with: ->(name) { name.strip.squeeze(" ") }
 

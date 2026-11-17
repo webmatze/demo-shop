@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_15_112221) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_17_125840) do
   create_table "categories", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "name"
@@ -65,7 +65,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_15_112221) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "variants", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "product_id", null: false
+    t.string "size", null: false
+    t.datetime "updated_at", null: false
+    t.index ["product_id", "size"], name: "index_variants_on_product_id_and_size", unique: true
+    t.index ["product_id"], name: "index_variants_on_product_id"
+  end
+
   add_foreign_key "orders", "products"
   add_foreign_key "payout_requests", "sellers"
   add_foreign_key "products", "categories"
+  add_foreign_key "variants", "products"
 end

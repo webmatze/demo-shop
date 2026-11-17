@@ -1,5 +1,7 @@
 Rails.application.routes.draw do
-  resources :products
+  resources :products do
+    resources :variants, only: :create
+  end
   resources :orders, only: %i[ index show create ]
   resources :payouts, only: :index do
     post :simulate, on: :collection

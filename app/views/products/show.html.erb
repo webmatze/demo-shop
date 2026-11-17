@@ -1,6 +1,20 @@
 <p class="notice"><%= notice %></p>
+<p class="alert"><%= alert %></p>
 
 <%= render @product %>
+
+<section class="sizes">
+  <h2 id="variants_title"><%= pluralize(@product.variants.count, "size") %></h2>
+
+  <%= form_with model: [ @product, Variant.new ], id: "new_variant" do |form| %>
+    <%= form.select :size, Variant::SIZES %>
+    <%= form.submit "Add size" %>
+  <% end %>
+
+  <div id="variants">
+    <%= render @product.variants %>
+  </div>
+</section>
 
 <div class="actions">
   <%= button_to "Buy", orders_path, params: { order: { product_id: @product.id, quantity: 1 } }, class: "button" %>
