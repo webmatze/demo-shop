@@ -4,10 +4,13 @@ class VariantsController < ApplicationController
   def create
     @variant = @product.variants.new(variant_params)
 
-    if @variant.save
-      redirect_to @product, status: :see_other
-    else
-      redirect_to @product, alert: @variant.errors.full_messages.to_sentence
+    respond_to do |format|
+      if @variant.save
+        format.turbo_stream
+        format.html { redirect_to @product, status: :see_other }
+      else
+        format.html { redirect_to @product, alert: @variant.errors.full_messages.to_sentence }
+      end
     end
   end
 

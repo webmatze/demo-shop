@@ -1,0 +1,4 @@
+<%= turbo_stream.prepend("variants", partial: "variants/variant", locals: { variant: @variant }) %>
+<%= turbo_stream.update("variants_title") do %>
+  <%= pluralize(@product.variants.count, "size") %>
+<% end %>
